@@ -45,7 +45,7 @@ Les 4 vues principales de l'application :
 * `pages.create`
 * `pages.edit`
 
-![maquette](https://raw.githubusercontent.com/HE-Arc/iziCMS/master/maquette_iziCMS.png)
+[![maquette](https://raw.githubusercontent.com/HE-Arc/iziCMS/master/maquette_iziCMS.png)](https://raw.githubusercontent.com/HE-Arc/iziCMS/master/maquette_iziCMS.png)
 
 Il manque :
 * `home`
@@ -58,7 +58,7 @@ Il manque :
 
 Schéma de simple de la modéflisation abstraite des données : 
 
-![schéma abstrait de données](https://raw.githubusercontent.com/HE-Arc/iziCMS/master/modelisation_iziCMS.png)
+[![schéma abstrait de données](https://raw.githubusercontent.com/HE-Arc/iziCMS/master/modelisation_iziCMS.png)](https://raw.githubusercontent.com/HE-Arc/iziCMS/master/modelisation_iziCMS.png)
 
 Une table pivot est nécessaire pour lier les utilisateurs aux pages. On pourra éventuellement ajouter un champ rôle à cette table.  
 Le champ `path` d'une Page référence le chemin du fichier à partir de la racine du site web.
