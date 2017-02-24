@@ -22,9 +22,7 @@ Il existe tout un tas de "micro-CMS" qui permettent de faciliter la mise à jour
 ### Must-have
 
 * Authentification
-* Connexion FTP à un hébergement web de l'utilisateur, 2 solutions :
-    * Simplement en fournissant les données de connexion, mauvaise sécurité
-    * En utilisant un outil de délégation d'autorisation comme OAuth2 (faisabilité ?) 
+* Connexion FTP à un hébergement web de l'utilisateur
 * Séléction des pages et des éléments modifiables
 * Modification du contenu d'une page, 2 approches à étudier :
     * L'utilisateur va sur iziCMS, les éléments qu'il peut modifier sont éditable dans un éditeur de texte riche (exemple [Quill](http://quilljs.com/))
@@ -36,3 +34,33 @@ Il existe tout un tas de "micro-CMS" qui permettent de faciliter la mise à jour
 * Système de rôles (certains utilisateurs peuvent modifier moins de trucs)
 * Modification des feuilles de style
 * Création de nouvelles pages
+
+# Conception
+
+## Maquette
+
+Les 4 vues principales de l'application :
+* `websites.index`
+* `pages.index`
+* `pages.create`
+* `pages.edit`
+
+![maquette](https://raw.githubusercontent.com/HE-Arc/iziCMS/master/maquette_iziCMS.png)
+
+Il manque :
+* `home`
+* `login`, `register`
+* `websites.create` (peut être inclue dans `websites.index`)
+* `pages.update` (peut être fusionnée avec `pages.create`)
+* `users.create` (au cas où on met en place le système de rôles)
+
+## Modélisation
+
+Schéma de simple de la modéflisation abstraite des données : 
+
+![schéma abstrait de données](https://raw.githubusercontent.com/HE-Arc/iziCMS/master/modelisation_iziCMS.png)
+
+Une table pivot est nécessaire pour lier les utilisateurs aux pages. On pourra éventuellement ajouter un champ rôle à cette table.  
+Le champ `path` d'une Page référence le chemin du fichier à partir de la racine du site web.
+Au cas où il ne peut pas être deviné automatiquement, le champ `link` serait un lien sur la page statique pour permettre la visualisation.  
+Par la suite, une page pourrait avoir plusieurs `versions`, qui contiendraient les données dans un fichier JSON. Cela permettrait de faire un historique des modifications.
